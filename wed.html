@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Дмитрий и Наргиза — Приглашение на свадьбу</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset и базовые стили для macOS */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    :root {
+      --primary-color: #8B5A9F;
+      --secondary-color: #6A8BC5;
+      --accent-color: #FF6B93;
+      --text-dark: #2D3748;
+      --text-light: #718096;
+      --background: #FAFBFC;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--background);
+      overflow-x: hidden;
+    }
+
+    /* Контейнеры */
+    .wrap {
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .inner {
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Герой секция - оптимизирована для macOS */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.3;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px 20px;
+      color: white;
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      opacity: 0.9;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin: 25px 0;
+      line-height: 1.1;
+    }
+
+    .title span {
+      display: inline-block;
+      margin: 0 8px;
+    }
+
+    .when {
+      font-size: 1.4rem;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    /* Кнопки - macOS стиль */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 40px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--primary-color);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      background: rgba(255, 255, 255, 1);
+    }
+
+    /* Секции */
+    .section {
+      padding: 100px 0;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      text-align: center;
+      margin-bottom: 60px;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    /* Стили для текстовых блоков */
+    .invitation-text {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .invitation-text h2 {
+      color: var(--primary-color);
+      margin-bottom: 30px;
+    }
+
+    .invitation-text p {
+      font-size: 1.3rem;
+      line-height: 1.8;
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+
+    /* КАЛЕНДАРЬ */
+    .calendar-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: 20px;
+      padding: 50px 30px;
+      margin: 40px auto;
+      max-width: 500px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .calendar {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .calendar-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .calendar-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .calendar-day-name {
+      text-align: center;
+      font-weight: 600;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      padding: 8px 0;
+    }
+
+    .calendar-day {
+      text-align: center;
+      padding: 12px 0;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .calendar-day.empty {
+      visibility: hidden;
+    }
+
+    .calendar-day.wedding-day {
+      background: var(--primary-color);
+      color: white;
+      transform: scale(1.1);
+      box-shadow: 0 5px 15px rgba(139, 90, 159, 0.4);
+      animation: pulse-heart 2s ease-in-out infinite;
+      position: relative;
+    }
+
+    .calendar-day.wedding-day::after {
+      content: '💍';
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      font-size: 1.2rem;
+    }
+
+    @keyframes pulse-heart {
+      0%, 100% {
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(139, 90, 159, 0.4);
+      }
+      50% {
+        transform: scale(1.15);
+        box-shadow: 0 8px 25px rgba(139, 90, 159, 0.6);
+      }
+    }
+
+    /* Секция локации */
+    .location-section {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .location-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .location-text {
+      margin-bottom: 40px;
+      width: 100%;
+    }
+
+    .location-text p {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .location-text strong {
+      color: var(--primary-color);
+      font-size: 1.4rem;
+    }
+
+    .map-btn {
+      margin-top: 25px;
+      display: block;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .location-map {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      transition: all 0.3s ease;
+    }
+
+    .location-map iframe {
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    /* Для плавного появления карты */
+    .location-map[style*="display: block"] {
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Секция "Наша история" */
+    .about-section {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-text {
+      max-width: 800px;
+      margin: 0 auto 50px auto;
+    }
+
+    .about-text p {
+      font-size: 1.3rem;
+      line-height: 1.8;
+      color: var(--text-light);
+      margin-bottom: 0;
+    }
+
+    .about-photos {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .about-photos img {
+      width: 100%;
+      border-radius: 20px;
+      height: 350px;
+      object-fit: cover;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease;
+    }
+
+    .about-photos img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Программа дня */
+    .program-timeline {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .program-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .time {
+      font-weight: bold;
+      font-size: 1.3rem;
+      color: var(--primary-color);
+      min-width: 80px;
+    }
+
+    .event {
+      font-size: 1.1rem;
+      margin-left: 20px;
+    }
+
+    /* Детали с центральным выравниванием */
+    .details-timeline {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .detail-item {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 25px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .detail-text {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-dark);
+    }
+
+    /* Цветовая палитра для дресс-кода */
+    .color-palette {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 15px 0;
+      flex-wrap: wrap;
+    }
+
+    .color-circle {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 1px solid white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .color-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Таймер - macOS дизайн (теперь в конце) */
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .timecard {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 30px 15px;
+      border-radius: 20px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .timecard:hover {
+      transform: translateY(-5px);
+    }
+
+    .num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lab {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Форма RSVP */
+    .rsvp-form {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .row {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: var(--text-dark);
+      font-size: 1.1rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 18px 20px;
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      background: white;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(139, 90, 159, 0.1);
+    }
+
+    /* Футер */
+    .footer {
+      background: linear-gradient(135deg, var(--text-dark) 0%, #1A202C 100%);
+      padding: 60px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .footer p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    /* Кнопка музыки */
+    .music-toggle {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      border: none;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite, float 3s ease-in-out infinite;
+    }
+
+    .music-toggle:hover {
+      transform: translateX(-50%) scale(1.1);
+      background: rgba(255, 255, 255, 1);
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 10px 30px rgba(139, 90, 159, 0.4);
+      }
+      50% {
+        box-shadow: 0 10px 40px rgba(139, 90, 159, 0.8);
+      }
+      100% {
+        box-shadow: 0 10px 30px rgba(139, 90, 159, 0.4);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0px);
+      }
+      50% {
+        transform: translateX(-50%) translateY(-10px);
+      }
+    }
+
+    .music-tooltip {
+      position: fixed;
+      bottom: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      z-index: 1001;
+      animation: fadeInOut 3s ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0; }
+      20%, 80% { opacity: 1; }
+    }
+
+    /* Анимации для macOS */
+    .stagger {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .stagger.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Медиа-запросы для разных экранов */
+    @media (min-width: 768px) {
+      .inner {
+        max-width: 700px;
+      }
+
+      .title {
+        font-size: 4.5rem;
+      }
+
+      .timer-grid {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 600px;
+        gap: 25px;
+      }
+
+      .timecard {
+        padding: 40px 20px;
+      }
+
+      .num {
+        font-size: 2.8rem;
+      }
+
+      .calendar-section {
+        max-width: 600px;
+      }
+
+      .program-timeline {
+        max-width: 600px;
+      }
+
+      .about-photos {
+        grid-template-columns: 1fr 1fr;
+        max-width: 800px;
+      }
+      
+      .about-photos img {
+        height: 400px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .inner {
+        max-width: 1000px;
+      }
+
+      .title {
+        font-size: 5.5rem;
+      }
+
+      .section {
+        padding: 120px 0;
+      }
+    }
+
+    /* Safari-specific fixes */
+    @media not all and (min-resolution: 0.001dpcm) {
+      @supports (-webkit-appearance: none) {
+        .hero {
+          -webkit-mask-image: -webkit-radial-gradient(white, black);
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <button id="musicToggle" class="music-toggle" aria-label="Включить музыку">🎵</button>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-inner">
+        <img src="wed.jpg" alt="Дмитрий и Наргиза" class="hero-bg" />
+        <div class="hero-content">
+          <p class="subtitle">Приглашение на свадьбу</p>
+          <h1 class="title"><span>Дмитрий</span> & <span>Наргиза</span></h1>
+          <p class="when">31 октября 2025 — 18:00</p>
+          <a class="btn btn-primary scroll-link" href="#invitation">Подробнее</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Приглашение -->
+    <section id="invitation" class="section stagger">
+      <div class="inner">
+        <div class="invitation-text">
+          <h2>Дорогие гости!</h2>
+          <p>Один день в этом году будет для нас особенным и мы хотим провести его в кругу близких и друзей. С большим удовольствием приглашаем Вас на знаменательный праздник - нашу свадьбу!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Календарь -->
+    <section class="section stagger">
+      <div class="inner">
+        <div class="calendar-section">
+          <div class="calendar">
+            <div class="calendar-header">
+              <h3>Октябрь 2025</h3>
+              <p>Наш особенный день</p>
+            </div>
+            <div class="calendar-grid" id="calendarGrid">
+              <!-- Календарь будет сгенерирован через JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Локация -->
+    <section class="section stagger">
+      <div class="inner">
+        <div class="location-section">
+          <h2>Локация</h2>
+          <div class="location-content">
+            <div class="location-text">
+              <p><strong>31 октября 2025 года</strong></p>
+              <p>Ресторан "White hall"</p>
+              <p>ул. Таежная, 54</p>
+              <button id="showMapBtn" class="btn btn-primary map-btn">
+                📍 Показать карту
+              </button>
+            </div>
+            <div class="location-map" id="locationMap" style="display: none;">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.418267247382!2d37.61727797695312!3d55.7558267734375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z0KDQtdC80LjRgtGA0L7Qu9GM0YHQutC40Lkg0YbQtdC90YLRgA!5e0!3m2!1sru!2sru!4v1700000000000!5m2!1sru!2sru"
+                width="100%" 
+                height="300" 
+                style="border:0; border-radius: 15px;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Наша история -->
+    <section id="about" class="section stagger">
+      <div class="inner">
+        <div class="about-section">
+          <h2>Наша история</h2>
+          <div class="about-text">
+            <p>Мы — Дмитрий и Наргиза. Наша история началась с дружбы, которая постепенно переросла в нечто большее. Хотим начать путешествовать, открывать новые места и смеяться до слёз. В этот особенный день мы хотим разделить наше счастье с вами.</p>
+          </div>
+          <div class="about-photos">
+            <img src="wed2.jpg" alt="Наше первое путешествие" />
+            <img src="wed3.jpg" alt="Счастливые моменты" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Программа дня -->
+    <section class="section stagger">
+      <div class="inner">
+        <h2>Программа дня</h2>
+        <div class="program-timeline">
+          <div class="program-item">
+            <div class="time">17:00</div>
+            <div class="event">Сбор гостей</div>
+          </div>
+          <div class="program-item">
+            <div class="time">17:30</div>
+            <div class="event">Фуршет</div>
+          </div>
+          <div class="program-item">
+            <div class="time">18:00</div>
+            <div class="event">Праздничный банкет</div>
+          </div>
+          <div class="program-item">
+            <div class="time">22:00</div>
+            <div class="event">Торт</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Детали -->
+    <section class="section stagger">
+      <div class="inner">
+        <h2>Детали</h2>
+        <div class="details-timeline">
+          <div class="detail-item">
+            <div class="detail-text">
+              Дорогие гости, приносите с собой веселье и радость в душе, а подарки - в конверте!
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-text">
+              К великому сожалению, в ресторане нет детских зон и нет возможности пригласить аниматоров для того, чтобы занять самых маленьких наших гостей, просим заранее подумать о том, с кем оставить Вашу кроху на праздничный вечер.
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-text">
+              Дресс-код: Будем признательны, если вы поддержите цветовую гамму нашей свадьбы
+              <div class="color-palette">
+                <div class="color-item">
+                  <div class="color-circle" style="background: #8B5A9F;"></div>
+                </div>
+                <div class="color-item">
+                  <div class="color-circle" style="background: #6A8BC5;"></div>
+                </div>
+                <div class="color-item">
+                  <div class="color-circle" style="background: #FF6B93;"></div>
+                </div>
+                <div class="color-item">
+                  <div class="color-circle" style="background: #F8C471;"></div>
+                </div>
+                <div class="color-item">
+                  <div class="color-circle" style="background: #85C1E9;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Подтверждение присутствия -->
+    <section id="rsvp" class="section stagger">
+      <div class="inner">
+        <h2>Подтвердите присутствие</h2>
+        <form id="rsvpForm" class="rsvp-form">
+          <div class="row">
+            <label for="name">Имя и фамилия *</label>
+            <input id="name" name="name" type="text" required placeholder="Введите ваше имя">
+          </div>
+          <div class="row">
+            <label for="willAttend">Придёте ли вы? *</label>
+            <select id="willAttend" name="willAttend" required>
+              <option value="">Выберите вариант</option>
+              <option value="yes">Да, с радостью!</option>
+              <option value="no">К сожалению, не смогу</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="guests">Количество гостей (включая вас)</label>
+            <input id="guests" name="guests" type="number" min="1" value="1" max="10">
+          </div>
+          <div class="row">
+            <label for="note">Ваши пожелания или комментарии</label>
+            <textarea id="note" name="note" rows="4" placeholder="Напишите ваши пожелания..."></textarea>
+          </div>
+          <div class="row actions">
+            <button class="btn btn-primary" type="submit">Отправить ответ</button>
+            <div id="formMessage" class="formMsg" hidden></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ТАЙМЕР ПЕРЕМЕЩЕН В САМЫЙ КОНЕЦ -->
+    <section id="countdown" class="section stagger">
+      <div class="inner">
+        <h2>До нашей свадьбы осталось</h2>
+        <div class="timer-grid">
+          <div class="timecard"><div class="num" id="days">--</div><div class="lab">Дней</div></div>
+          <div class="timecard"><div class="num" id="hours">--</div><div class="lab">Часов</div></div>
+          <div class="timecard"><div class="num" id="minutes">--</div><div class="lab">Минут</div></div>
+          <div class="timecard"><div class="num" id="seconds">--</div><div class="lab">Секунд</div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer stagger">
+      <div class="inner">
+        <p>С любовью и надеждой на ваше присутствие — Дмитрий и Наргиза ✨</p>
+      </div>
+    </footer>
+  </main>
+
+  <audio id="bgAudio" loop preload="metadata">
+    <source src="wed_song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+        // Генерация календаря
+        function generateCalendar() {
+      const calendarGrid = document.getElementById('calendarGrid');
+      const daysOfWeek = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+      
+      // Очищаем календарь
+      calendarGrid.innerHTML = '';
+      
+      // Добавляем названия дней недели
+      daysOfWeek.forEach(day => {
+        const dayElement = document.createElement('div');
+        dayElement.className = 'calendar-day-name';
+        dayElement.textContent = day;
+        calendarGrid.appendChild(dayElement);
+      });
+
+      // Октябрь 2025 начинается со среды (1 октября = среда)
+      // В гриде: Пн=0, Вт=1, Ср=2, Чт=3, Пт=4, Сб=5, Вс=6
+      // Среда = 2 пустых дня перед 1 октября
+      const firstDayOffset = 2; // Ср = 2 (Пн=0, Вт=1, Ср=2)
+      
+      // Добавляем пустые ячейки для дней до 1 октября
+      for (let i = 0; i < firstDayOffset; i++) {
+        const emptyDay = document.createElement('div');
+        emptyDay.className = 'calendar-day empty';
+        calendarGrid.appendChild(emptyDay);
+      }
+
+      // Добавляем дни октября (31 день)
+      for (let day = 1; day <= 31; day++) {
+        const dayElement = document.createElement('div');
+        dayElement.className = 'calendar-day';
+        dayElement.textContent = day;
+        
+        // Выделяем день свадьбы (31 октября)
+        if (day === 31) {
+          dayElement.classList.add('wedding-day');
+          dayElement.innerHTML = day + '<br><small>🎉</small>';
+        }
+        
+        calendarGrid.appendChild(dayElement);
+      }
+    }
+
+    // Таймер обратного отсчета
+    function updateTimer() {
+      const weddingDate = new Date('2025-10-31T18:00:00').getTime();
+      const now = new Date().getTime();
+      const difference = weddingDate - now;
+
+      if (difference < 0) {
+        document.getElementById('countdown').innerHTML = '<div class="inner"><h2>Свадьба состоялась!</h2></div>';
+        return;
+      }
+
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = days.toString().padStart(2, '0');
+      document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+      document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+      document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+    }
+
+    // Анимация появления элементов при скролле
+    function checkVisibility() {
+      const elements = document.querySelectorAll('.stagger');
+      const windowHeight = window.innerHeight;
+      
+      elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        
+        if (elementTop < windowHeight - 100) {
+          element.classList.add('visible');
+        }
+      });
+    }
+
+    // Плавная прокрутка
+    document.querySelectorAll('.scroll-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        
+        targetSection.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      });
+    });
+
+    // Интерактивная карта
+    const showMapBtn = document.getElementById('showMapBtn');
+    const locationMap = document.getElementById('locationMap');
+
+    showMapBtn.addEventListener('click', function() {
+        if (locationMap.style.display === 'none') {
+            locationMap.style.display = 'block';
+            this.innerHTML = '📍 Скрыть карту';
+        } else {
+            locationMap.style.display = 'none';
+            this.innerHTML = '📍 Показать карту';
+        }
+    });
+
+    // Музыка
+    const musicToggle = document.getElementById('musicToggle');
+    const bgAudio = document.getElementById('bgAudio');
+    
+    setTimeout(() => {
+      const tooltip = document.createElement('div');
+      tooltip.className = 'music-tooltip';
+      tooltip.textContent = 'Нажмите для включения музыки';
+      document.body.appendChild(tooltip);
+      
+      setTimeout(() => {
+        tooltip.remove();
+      }, 3000);
+    }, 1000);
+
+    musicToggle.addEventListener('click', function() {
+      if (bgAudio.paused) {
+        bgAudio.play().then(() => {
+          musicToggle.innerHTML = '🔊';
+          musicToggle.style.background = 'rgba(139, 90, 159, 0.9)';
+          musicToggle.style.color = 'white';
+        }).catch(error => {
+          console.log('Автоплей заблокирован:', error);
+          alert('Нажмите "Разрешить" для воспроизведения музыки');
+        });
+      } else {
+        bgAudio.pause();
+        musicToggle.innerHTML = '🎵';
+        musicToggle.style.background = 'rgba(255, 255, 255, 0.9)';
+        musicToggle.style.color = 'inherit';
+      }
+    });
+
+    // Обработка формы
+    document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(this);
+      const name = formData.get('name');
+      const willAttend = formData.get('willAttend');
+      
+      const formMessage = document.getElementById('formMessage');
+      
+      if (willAttend === 'yes') {
+        formMessage.textContent = `Спасибо, ${name}! Ждём вас на нашей свадьбе! 💕`;
+        formMessage.style.color = 'var(--primary-color)';
+      } else {
+        formMessage.textContent = `Спасибо за ответ, ${name}! Будем скучать!`;
+        formMessage.style.color = 'var(--text-light)';
+      }
+      
+      formMessage.hidden = false;
+      formMessage.scrollIntoView({ behavior: 'smooth' });
+      
+      setTimeout(() => {
+        this.reset();
+        formMessage.hidden = true;
+      }, 5000);
+    });
+
+    // Инициализация
+    document.addEventListener('DOMContentLoaded', function() {
+      generateCalendar();
+      setInterval(updateTimer, 1000);
+      updateTimer();
+      
+      window.addEventListener('scroll', checkVisibility);
+      checkVisibility();
+      
+      const preloadImages = ['wed.jpg', 'photo1.jpg', 'photo2.jpg'];
+      preloadImages.forEach(src => {
+        const img = new Image();
+        img.src = src;
+      });
+    });
+
+    // Обработчик ошибок для изображений
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', function() {
+        this.style.display = 'none';
+        console.log('Ошибка загрузки изображения:', this.src);
+      });
+    });
+  </script>
+</body>
+</html>
